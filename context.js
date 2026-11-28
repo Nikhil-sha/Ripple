@@ -33,14 +33,14 @@ export class AppProvider extends Component {
 	
 	endpoints = {
 		search: {
-			songs: "https://jiosavan-api2.vercel.app/api/search/songs",
+			songs: "https://saavnx.vercel.app/api/search/songs",
 			lyrics: "https://lrclib.net/api/search",
-			playlists: "https://jiosavan-api2.vercel.app/api/search/playlists"
+			playlists: "https://saavnx.vercel.app/api/search/playlists"
 		},
-		songs: "https://jiosavan-api2.vercel.app/api/songs",
-		artists: "https://jiosavan-api2.vercel.app/api/artists",
-		albums: "https://jiosavan-api2.vercel.app/api/albums",
-		playlists: "https://jiosavan-api2.vercel.app/api/playlists",
+		songs: "https://saavnx.vercel.app/api/songs",
+		artists: "https://saavnx.vercel.app/api/artists",
+		albums: "https://saavnx.vercel.app/api/albums",
+		playlists: "https://saavnx.vercel.app/api/playlists",
 	};
 	
 	lyricsAbortController = null;
