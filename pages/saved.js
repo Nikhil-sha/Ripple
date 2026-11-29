@@ -9,7 +9,7 @@ class Saved extends Component {
 	state = {
 		chunk: {
 			offset: 0,
-			length: 6,
+			length: 10,
 		},
 		limit: {
 			total: 0,
