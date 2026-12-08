@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ripple-3.3.0-commit8';
+const CACHE_NAME = 'ripple-3.4.0-commit1';
 const STATIC_FILES = [
 	"./",
 	"./index.html",
