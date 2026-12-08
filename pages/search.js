@@ -107,7 +107,7 @@ class Search extends Component {
 		this.setErrorFalse();
 		this.setLoadingTrue();
 		
-		const { endpoints, updateSearchState } = this.context;
+		const { endpoints, sequentialFetch, updateSearchState } = this.context;
 		
 		this.abortController = new AbortController();
 		const { signal } = this.abortController;
@@ -115,7 +115,7 @@ class Search extends Component {
 		const url = `${endpoints.search.songs}?query=${params.query}&page=${params.page || 1}&limit=${this.context.searchResultsLimit || "15"}`;
 		
 		try {
-			const response = await fetch(encodeURI(url), { signal });
+			const response = await sequentialFetch(encodeURI(url), { signal });
 			const data = await response.json();
 			
 			if (!data.success) {

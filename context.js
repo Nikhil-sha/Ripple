@@ -3,6 +3,23 @@ import { secureURL, toPlusConv, parseLRC } from './utilities/all.js';
 export const AppContext = createContext();
 
 export class AppProvider extends Component {
+	static API_DOMAINS = [
+		"https://saavnx.vercel.app/api/",
+		"https://nepotuneapi.vercel.app/api/"
+	];
+	
+	endpoints = {
+		search: {
+			songs: "search/songs",
+			lyrics: "https://lrclib.net/api/search",
+			playlists: "search/playlists"
+		},
+		songs: "songs",
+		artists: "artists",
+		albums: "albums",
+		playlists: "playlists",
+	};
+	
 	state = {
 		lyricsDump: [],
 		limitForSaved: 150,
@@ -31,19 +48,47 @@ export class AppProvider extends Component {
 		setOptions: null
 	};
 	
-	endpoints = {
-		search: {
-			songs: "https://saavnx.vercel.app/api/search/songs",
-			lyrics: "https://lrclib.net/api/search",
-			playlists: "https://saavnx.vercel.app/api/search/playlists"
-		},
-		songs: "https://saavnx.vercel.app/api/songs",
-		artists: "https://saavnx.vercel.app/api/artists",
-		albums: "https://saavnx.vercel.app/api/albums",
-		playlists: "https://saavnx.vercel.app/api/playlists",
-	};
-	
 	lyricsAbortController = null;
+	
+	sequentialFetch = async (path, options = {}, timeoutMs = 5000) => {
+		const errors = [];
+		
+		for (const endpoint of AppProvider.API_DOMAINS) {
+			if (options.signal?.aborted) {
+				throw options.signal.reason || new DOMException('Aborted', 'AbortError');
+			}
+			
+			const signals = [AbortSignal.timeout(timeoutMs)];
+			if (options.signal) {
+				signals.push(options.signal);
+			}
+			
+			try {
+				const response = await fetch(`${endpoint}${path}`, {
+					...options,
+					signal: AbortSignal.any(signals),
+				});
+				
+				if (!response.ok) {
+					throw new Error(`HTTP ${response.status} from ${endpoint}`);
+				}
+				
+				return await response.json();
+			} catch (error) {
+				// 3. Do NOT fall back to the next server if the user intentionally aborted
+				if (options.signal?.aborted) {
+					throw error;
+				}
+				
+				errors.push({ endpoint, reason: error.message });
+			}
+		}
+		
+		throw new AggregateError(
+			errors.map((e) => new Error(`${e.url}: ${e.reason}`)),
+			'All fallback endpoints failed'
+		);
+	};
 	
 	setPlayerMethods = (methods) => {
 		this.setState((prevState) => ({
@@ -397,6 +442,7 @@ export class AppProvider extends Component {
 						...this.state,
 						endpoints: this.endpoints,
 						notify: this.notify,
+						sequentialFetch: this.sequentialFetch,
 						setSuggestions: this.setSuggestions,
 						setPickedForSuggestion: this.setPickedForSuggestion,
 						setSearchResultLimit: this.setSearchResultLimit,

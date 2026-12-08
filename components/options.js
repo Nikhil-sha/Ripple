@@ -74,7 +74,7 @@ class Options extends Component {
 		
 		return e("section", {
 				onClick: this.handleHide,
-				className: `${this.state.isHiding ? "pointer-events-none " : ""}${this.state.isVisible ? "absolute inset-0 z-50 " : "hidden "}flex flex-col items-center justify-end bg-black/50 backdrop-blur-sm p-4`
+				className: `${this.state.isHiding ? "pointer-events-none " : ""}${this.state.isVisible ? "absolute inset-0 z-50 " : "hidden "}flex flex-col items-center justify-end bg-black/60 backdrop-blur-[1px] p-4`
 			},
 			e('div', {
 					onClick: () => this.handleToggle(),

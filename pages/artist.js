@@ -80,11 +80,11 @@ class ArtistDetails extends Component {
 		const { signal } = this.abortController;
 		
 		try {
-			const { endpoints } = this.context;
+			const { endpoints, sequentialFetch } = this.context;
 			const isUrl = decodedArtistId.startsWith("https://www.jiosaavn.com/") || decodedArtistId.startsWith("https://");
 			const apiUrl = `${endpoints.artists}/${decodedArtistId}?songCount=15&albumCount=10`;
 			
-			const response = await fetch(apiUrl, { signal });
+			const response = await sequentialFetch(apiUrl, { signal });
 			const data = await response.json();
 			
 			if (!data.success) {

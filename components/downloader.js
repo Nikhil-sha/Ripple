@@ -287,7 +287,7 @@ class Downloader extends Component {
   };
   
   render() {
-    return e("section", { onClick: this.handleHide, className: `min-w-0 ${this.state.isHiding ? "pointer-events-none " : ""}${this.state.isVisible ? "absolute inset-0 z-50 " : "hidden "}flex flex-col items-center justify-end bg-black/50 backdrop-blur-sm p-4` },
+    return e("section", { onClick: this.handleHide, className: `min-w-0 ${this.state.isHiding ? "pointer-events-none " : ""}${this.state.isVisible ? "absolute inset-0 z-50 " : "hidden "}flex flex-col items-center justify-end bg-black/60 backdrop-blur-[1px] p-4` },
       e('div', { className: `${this.state.isHiding ? "animate-leave-down" : "animate-enter-up"} max-h-64 max-w-96 w-full h-full shadow-lg shadow-neutral-900/80 p-4 bg-neutral-800 rounded-3xl border border-neutral-700 flex flex-col overflow-hidden` },
         e("h2", { className: "text-lg font-bold text-neutral-200" }, "Downloading"),
         

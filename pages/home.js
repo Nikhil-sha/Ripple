@@ -132,10 +132,10 @@ class Home extends Component {
 		const { signal } = this.abortController.song;
 		
 		try {
-			const { endpoints } = this.context;
+			const { sequentialFetch, endpoints } = this.context;
 			const apiUrl = `${endpoints.songs}/${songId}/suggestions?limit=20`;
 			
-			const response = await fetch(apiUrl, { signal });
+			const response = await sequentialFetch(apiUrl, { signal });
 			const data = await response.json();
 			
 			if (!data.success) {
@@ -165,10 +165,10 @@ class Home extends Component {
 		
 		try {
 			const query = this.context.homeSuggestions.pickedSong && Math.floor(Math.random()*2) ? this.context.homeSuggestions.pickedSong.artist : Home.playlistGenreList[Math.floor(Math.random() * Home.playlistGenreList.length)];
-			const { endpoints } = this.context;
+			const { sequentialFetch, endpoints } = this.context;
 			const apiUrl = `${endpoints.search.playlists}?query=${encodeURIComponent(query)}&limit=15`;
 			
-			const response = await fetch(apiUrl, { signal });
+			const response = await sequentialFetch(apiUrl, { signal });
 			const data = await response.json();
 			
 			if (!data.success) {

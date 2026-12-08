@@ -68,13 +68,13 @@ class AlbumDetails extends Component {
 		const { signal } = this.abortController;
 		
 		try {
-			const { endpoints } = this.context;
+			const { sequentialFetch, endpoints } = this.context;
 			const isUrl = decodedAlbumId.startsWith("https://www.jiosaavn.com/") || decodedAlbumId.startsWith("https://");
 			const apiUrl = isUrl ?
 				`${endpoints.albums}?link=${encodeURIComponent(decodedAlbumId)}` :
 				`${endpoints.albums}?id=${decodedAlbumId}`;
 			
-			const response = await fetch(apiUrl, { signal });
+			const response = await sequentialFetch(apiUrl, { signal });
 			const data = await response.json();
 			
 			if (!data.success) {

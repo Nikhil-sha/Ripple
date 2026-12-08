@@ -60,13 +60,13 @@ class PlaylistDetails extends Component {
 		const { signal } = this.abortController;
 		
 		try {
-			const { endpoints } = this.context;
+			const { sequentialFetch, endpoints } = this.context;
 			const isUrl = decodedPlaylistId.startsWith("https://www.jiosaavn.com/") || decodedPlaylistId.startsWith("https://");
 			const apiUrl = isUrl ?
 				`${endpoints.playlists}?link=${encodeURIComponent(decodedPlaylistId)}` :
 				`${endpoints.playlists}?id=${decodedPlaylistId}&limit=99`;
 			
-			const response = await fetch(apiUrl, { signal });
+			const response = await sequentialFetch(apiUrl, { signal });
 			const data = await response.json();
 			
 			if (!data.success) {

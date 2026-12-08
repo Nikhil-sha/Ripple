@@ -68,13 +68,13 @@ class SongDetails extends Component {
 		const { signal } = this.abortController;
 		
 		try {
-			const { endpoints } = this.context;
+			const { sequentialFetch, endpoints } = this.context;
 			const isUrl = decodedSongId.startsWith("https://www.jiosaavn.com/") || decodedSongId.startsWith("https://");
 			const apiUrl = isUrl ?
 				`${endpoints.songs}?link=${encodeURIComponent(decodedSongId)}` :
 				`${endpoints.songs}/${decodedSongId}`;
 			
-			const response = await fetch(apiUrl, { signal });
+			const response = await sequentialFetch(apiUrl, { signal });
 			const data = await response.json();
 			
 			if (!data.success) {
