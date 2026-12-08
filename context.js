@@ -73,7 +73,7 @@ export class AppProvider extends Component {
 					throw new Error(`HTTP ${response.status} from ${endpoint}`);
 				}
 				
-				return await response.json();
+				return await response;
 			} catch (error) {
 				// 3. Do NOT fall back to the next server if the user intentionally aborted
 				if (options.signal?.aborted) {
